@@ -1,0 +1,11 @@
+#!/bin/zsh
+# Copy the layout bundles into ~/Library/Keyboard Layouts. Log out and back in afterwards.
+set -euo pipefail
+cd "${0:A:h}"
+dest="$HOME/Library/Keyboard Layouts"
+mkdir -p "$dest"
+for bundle in *.bundle; do
+  rm -rf "$dest/$bundle"
+  cp -R "$bundle" "$dest/"
+  echo "Installed $bundle"
+done
